@@ -1,0 +1,186 @@
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css');
+
+@import url('https://fonts.googleapis.com/css2?family=Notable&display=swap');
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+
+
+@font-face {
+    font-family: 'Presentation';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2404@1.0/Freesentation-6SemiBold.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'PretendardVariable';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+    font-weight: 45 930;
+    font-display: swap;
+}
+/* 가변: font-family: 'PretendardVariable'; font-variation-settings: "wght" 400; */
+
+@font-face {
+    font-family: 'SuitVariable';
+    src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-845/variable-845/SUIT-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+/* 가변: font-family: 'SuitVariable'; font-variation-settings: "wght" 100; */
+*{
+    position: relative;
+    padding: 0;
+    margin: 0;
+}
+
+a{
+    color: inherit;
+    display: inline-block;
+    text-decoration: none;
+}
+
+li{
+    list-style: none;
+}
+
+img{
+    display: block;
+}
+
+h1{
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: "Notable", sans-serif;
+    color: transparent;
+    -webkit-text-stroke: 0.1px;
+    -webkit-text-stroke-color: #333;
+    font-size: 60px;
+    opacity: 0.8;
+}
+
+header{
+    font-family: 'PretendardVariable';
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 70px;
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 999;
+    top:0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: transparent;
+    box-shadow: 0px 5px 10px 0px rgba(0,0,0,0.1);
+    transition: 1s;
+}
+
+header .header-left a:hover{
+    text-decoration: underline;
+    font-weight: 500;
+}
+header .header-right li:hover{
+    text-decoration: underline;
+    font-weight: 500;
+}
+header.scrolled {
+    background-color: #fff;
+}
+
+header.scroll-down{
+    top: -100px;
+}
+
+.header-right{
+    display: flex;
+    gap:40px;
+}
+.fp-watermark{
+    display: none;
+}
+
+.btn{
+    margin-top:40px;
+    border:1px solid #333;
+    padding: 5px 15px;
+    border-radius: 100px;
+}
+
+/* 고정 버튼 (탑, 디자인) */
+.fixed-btn-group{
+    display: block;
+    position: fixed;
+    top: 80%;
+    left: 95%;
+    z-index: 999;
+}
+.fixed-btn-group .top-btn{
+    width: 60px;
+    height: 60px;
+    background-color: #333;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+.fixed-btn-group .design-btn{
+    width: 60px;
+    height: 60px;
+    font-weight: 600;
+    background-color: white;
+    border: 1px solid #333;
+    box-sizing: border-box;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+/* 전체 스크롤바 영역 */
+::-webkit-scrollbar {
+  width: 10px; 
+  height: 10px; 
+}
+
+/* 스크롤바 트랙(바탕 배경) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* 스크롤바 핸들(움직이는 바) */
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 0px;
+}
+.fade-left{
+    z-index: 99;
+}
+
+
+.go-btn{
+    position:absolute;
+    top:40%;
+    left:50%;
+    transform:translate(-40%,-50%);
+    text-align:center;
+    color:white;
+    display:flex;
+    align-items:center;
+    opacity:0;
+}
+.go-btn i{
+    font-size:23px;
+}
+
+.btn-group .btn{
+    trasnition: 0.5s;
+}

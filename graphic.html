@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESIGN</title>
+    <link rel="stylesheet" href="com.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @font-face {
+            font-family: 'PretendardVariable';
+            src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+            font-weight: 45 930;
+            font-display: swap;
+        }
+
+        .top-wrap {
+            display: flex;
+            margin-top: 50px;
+            padding-left: 50px;
+        }
+
+        .top-wrap .design-tap {
+            width: 500px;
+            height: 60px;
+            background-color: #E8E8E8;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            margin-left: 30px;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .top-wrap .website-tap {
+            top: 20px;
+            width: 500px;
+            height: 60px;
+            background-color: #C2C2C2;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .top-back {
+            width: 96%;
+            background-color: #E8E8E8;
+            border-radius: 50px 50px 0 0;
+            height: 50px;
+            margin-left: 30px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        body {
+            color: #333;
+        }
+
+       
+        .wrap {
+            font-family: 'SuitVariable';
+            display: flex;
+            width: 98%;
+            margin-top: 70px;
+        }
+
+        .left-list-title {
+            font-weight: 700;
+            padding: 10px;
+        }
+
+        .left-list {
+            width: 120px;
+            line-height: 50px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            border-right: 2px solid #999;
+        }
+
+        .right-cont {
+            flex: 1;
+            min-width: 0;
+        }
+        body{
+            font-family: 'SuitVariable';
+        }
+        .wrap .right-cont .right-title {
+            padding: 20px 30px;
+            box-sizing: border-box;
+            line-height: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #fff;
+            border-bottom: 2px solid #999;
+            transition: 1s;
+        }
+
+        .wrap .right-cont .right-title h4 {
+            text-transform: uppercase;
+        }
+
+        .right-title.scroll-down {
+            transform: translateY(-100%);
+        }
+
+        .wrap .right-cont .right-title.scroll-up {
+            transform: translateY(-100%);
+        }
+
+        .left-list button {
+            display: block;
+            width: 100%;
+            min-height: 50px;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .left-list button:focus-visible,
+        .cont-container [role="tabpanel"]:focus-visible,
+        .fixed-btn-group .top-btn:focus-visible {
+            outline: 2px solid #654DCF;
+            outline-offset: -3px;
+        }
+
+        .left-list li.active {
+            font-weight: 800;
+        }
+
+        .left-list li.active button {
+            text-decoration-line: underline;
+        }
+
+        .cont-container > [hidden] {
+            display: none !important;
+        }
+
+        .fixed-btn-group {
+            top: auto;
+            left: auto;
+            right: 16px;
+            bottom: 16px;
+        }
+        .fixed-btn-group .design-btn{
+            font-size: 11px;
+            font-weight: 900;
+        }
+        
+        @media (max-width: 720px) {
+            header {
+                padding-inline: 12px;
+                gap: 12px;
+            }
+
+            .header-right {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 4px 12px;
+            }
+
+            .wrap {
+                display: block;
+                width: 100%;
+            }
+
+            .left-list {
+                position: static;
+                width: auto;
+                height: auto;
+                border-right: 0;
+                border-bottom: 2px solid #999;
+            }
+
+            .left-list ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .left-list button {
+                padding-inline: 8px;
+            }
+
+            .container .item .text-box {
+                height: auto;
+                min-height: 80px;
+                overflow-wrap: anywhere;
+            }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background-color: #f2f2f2;
+            border-top: 2px solid #dddddd;
+
+        }
+
+        .container .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .container.card {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .right-cont .container .item {
+            border-right: 1px solid #888;
+            overflow: hidden;
+        }
+
+
+        .right-cont .container .item img {
+            overflow: hidden;
+            transition: 1s;
+        }
+
+        .right-cont .container .item .img-box img:hover {
+            scale: 1.3;
+        }
+
+        #print-1 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .container .item .text-box {
+            background-color: white;
+            border-top: 1px solid #888;
+            border-bottom: 1px solid #888;
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .container .print #print-1 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* 상세페이지 더보기 시작 */
+        .right-cont #detail .item:hover {
+            .more-btn {
+                display: block;
+            }
+
+            cursor: pointer;
+        }
+
+        .right-cont #detail .item {
+            transition: 1s;
+        }
+
+        .right-cont #detail .x-btn i {
+            font-size: 20px;
+        }
+
+        .right-cont .container .more-btn {
+            display: none;
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.3);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: white;
+            z-index: 20;
+        }
+
+        .right-cont .container .more-btn i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        /* 상세페이지 더보기 끝 */
+
+        /* 띠배너 시작 */
+        #banner {
+        display: block;
+        }
+
+        #banner .item-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+
+        }
+    
+        #banner .item:hover {
+            #banner .item img {
+                scale: none;
+            }
+        }
+        /* 띠배너 끝 */
+
+        /* 상세페이지 팝업 시작 */
+        .pop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            z-index: 999;
+            display: none;
+        }
+
+        .pop .bg {
+            background-color: black;
+            opacity: 0.6;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+        }
+
+        .pop img {
+            width: 100%;
+            height: auto;
+        }
+
+        .pop .x-btn {
+            position: absolute;
+            top: 20px;
+            right: 50px;
+            width: 30px;
+            height: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 30px;
+        }
+
+
+        .pop .cont {
+            position: fixed;
+            width: 700px;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, 0);
+            overflow: auto;
+            height: 95vh;
+        }
+
+        /* 상세페이지 팝업 끝 */
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="header-left">
+            <a href="index.html">
+                <p>WEB PORTFOLIO</p>
+            </a>
+        </div>
+        <ul class="header-right">
+            <a href="index.html">
+                <a href="index.html#about"><li>ABOUT ME</li></a>
+            </a>
+            <a href="index.html#project1"><li>PROJECT</li></a>
+            <a href="graphic.html"><li>DESIGN</li></a>
+            <li>CONTACT</li>
+        </ul>
+    </header>
+
+    <div class="fixed-btn-group">
+        <a href="#" class="top-btn">TOP</a>
+        <a href="index.html" target="_blank" class="design-btn">PROJECT</a>
+    </div>
+
+    <div class="wrap">
+        <div class="left-list">
+            <p class="left-list-title" id="design-tabs-title">디자인</p>
+            <ul role="tablist" aria-labelledby="design-tabs-title" aria-orientation="vertical">
+                <li role="presentation" class="active"><button type="button" role="tab" id="tab-sns" aria-selected="true" aria-controls="sns" data-title="SNS Thumnail">SNS 썸네일</button></li>
+                <li role="presentation"><button type="button" role="tab" id="tab-card" aria-selected="false" aria-controls="card" data-title="Card news" tabindex="-1">카드뉴스</button></li>
+                <li role="presentation"><button type="button" role="tab" id="tab-detail" aria-selected="false" aria-controls="detail" data-title="Detail page" tabindex="-1">상세페이지</button></li>
+                <li role="presentation"><button type="button" role="tab" id="tab-print" aria-selected="false" aria-controls="print" data-title="Print Design" tabindex="-1">인쇄디자인</button></li>
+                <li role="presentation"><button type="button" role="tab" id="tab-banner" aria-selected="false" aria-controls="banner" data-title="Banner Design" tabindex="-1">띠배너</button></li>
+            </ul>
+        </div>
+        <div class="right-cont">
+            <div class="right-title">
+                <h4><b>design portfolio</b></h4>
+                <p>SNS Thumnail</p>
+            </div>
+            <div class="cont-container">
+            <div class="container sns" id="sns" role="tabpanel" aria-labelledby="tab-sns" tabindex="0">
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-1.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-2.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-3.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-4.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-5.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-6.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop / illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-7.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop / illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-8.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-9.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Photoshop / illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-10.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-11.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-12.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-13.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-14.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/sns-thumnail-15.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>illustrator</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container card" id="card" role="tabpanel" aria-labelledby="tab-card" tabindex="0" hidden>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/cardnews-1.jpg" alt="">
+                    </div>
+                    <div class="text-box">
+                        SNS 썸네일 <br>
+                        illustrator
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/cardnews-2.jpg" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>카드뉴스 디자인</p>
+                        <p>Indesign</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container detail" id="detail" role="tabpanel" aria-labelledby="tab-detail" tabindex="0" hidden>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/detail-1.png" alt="">
+                        <div class="more-btn">
+                        <i class="fa-brands fa-sistrix"></i>
+                    </div>
+                    </div>
+                    <div class="text-box">
+                        <p>텀블러 상세페이지</p>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/detail-2.png" alt="">
+                        <div class="more-btn">
+                        <i class="fa-brands fa-sistrix"></i>
+                    </div>
+                    </div>
+                    <div class="text-box">
+                        <p>건강식품 상세페이지</p>
+                        <p>illustrator · Photoshop</p>
+                    </div>
+                </div>
+                <div class="item">                    
+                    <div class="img-box">
+                        <img src="img/detail-3.png" alt="">
+                        <div class="more-btn">
+                        <i class="fa-brands fa-sistrix"></i>
+                    </div>
+                    </div>
+                    <div class="text-box">
+                        <p>귀걸이 쇼핑몰 상세페이지</p>
+                        <p>Photoshop</p>
+                    </div>
+                </div>
+            </div>
+            <div id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden>
+            <div class="container print" id="print-1">
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/print-magazine-1.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                       <p>Indesign</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/print-magazine-2.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Indesign</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container print" id="print-2">
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/print-poster-1.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p> SNS 썸네일</p>
+                        <p>Indesign</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/print-poster-2.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Indesign</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="img-box">
+                        <img src="img/print-poster-3.png" alt="">
+                    </div>
+                    <div class="text-box">
+                        <p>SNS 썸네일</p>
+                        <p>Indesign</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="container banner" id="banner" role="tabpanel" aria-labelledby="tab-banner" tabindex="0" hidden>
+                <div class="item-group">
+                    <div class="item">
+                        <div class="img-box">
+                            <img src="img/line-banner-1.png" alt="">
+                        </div>
+                        <div class="text-box">
+                            <p>SNS 썸네일</p>
+                            <p>Photoshop</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="img-box">
+                            <img src="img/line-banner-2.png" alt="">
+                        </div>
+                        <div class="text-box">
+                            <p>SNS 썸네일</p>
+                            <p>Photoshop</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="img-box">
+                            <img src="img/line-banner-3.png" alt="">
+                        </div>
+                        <div class="text-box">
+                            <p>띠배너</p>
+                            <p>Photoshop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container banner" id="web" role="tabpanel" aria-labelledby="tab-web" tabindex="0" hidden></div>
+            </div>
+        </div> <!-- right-cont 끝 -->
+    </div> <!-- wrap 끝 -->
+    <div class="pop">
+        <div class="bg">
+            <span class="x-btn"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="cont-group">
+            <div class="cont">
+                <img src="img/detail-page-1.png" alt="" class="detail">
+            </div>
+            <div class="cont">
+                <img src="img/detail-page-2.png" alt="" class="detail">
+            </div>
+            <div class="cont">
+                <img src="img/detail-page-3.png" alt="" class="detail">
+            </div>
+        </div>
+    </div> <!-- pop 끝 -->
+</body>
+<!-- 제이쿼리 -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    var lastScroll = 0;
+
+    $(window).on('scroll', function () {
+        let currentScroll = $(this).scrollTop();
+        $('header').toggleClass('scrolled', currentScroll > 80);
+
+        if (currentScroll > lastScroll && currentScroll > 80) {
+            $('header').addClass('scroll-down');
+            $('.right-title').removeClass('scroll-up');
+        } else if (currentScroll < lastScroll) {
+            $('header').removeClass('scroll-down');
+            $('.right-title').addClass('scroll-up');
+        }
+
+        if (currentScroll <= 80) {
+            $('header').removeClass('scroll-down');
+            $('.right-title').removeClass('scroll-up');
+        }
+
+        lastScroll = currentScroll;
+    });
+</script>
+<script>
+    const tabList = document.querySelector('.left-list [role="tablist"]');
+    const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+    const categoryTitle = document.querySelector('.right-cont .right-title p');
+    const narrowLayout = window.matchMedia('(max-width: 720px)');
+
+    function updateTabOrientation() {
+        tabList.setAttribute('aria-orientation', narrowLayout.matches ? 'horizontal' : 'vertical');
+    }
+
+    updateTabOrientation();
+    narrowLayout.addEventListener('change', updateTabOrientation);
+
+    function selectDesignTab(selectedTab) {
+        const changed = selectedTab.getAttribute('aria-selected') !== 'true';
+        tabs.forEach((tab) => {
+            const selected = tab === selectedTab;
+            tab.parentElement.classList.toggle('active', selected);
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+        });
+
+        categoryTitle.textContent = selectedTab.dataset.title;
+        if (changed && window.scrollY > 0) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectDesignTab(tab));
+        tab.addEventListener('keydown', (event) => {
+            let nextIndex;
+            const previousKey = narrowLayout.matches ? 'ArrowLeft' : 'ArrowUp';
+            const nextKey = narrowLayout.matches ? 'ArrowRight' : 'ArrowDown';
+
+            if (event.key === previousKey) nextIndex = (index + tabs.length - 1) % tabs.length;
+            else if (event.key === nextKey) nextIndex = (index + 1) % tabs.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = tabs.length - 1;
+            else return;
+
+            event.preventDefault();
+            selectDesignTab(tabs[nextIndex]);
+            tabs[nextIndex].focus();
+        });
+    });
+</script>
+<script>
+    $('#detail .item').click(function () {
+        var n = $(this).index()
+
+        $('.pop').show()
+        $('.pop .cont').hide()
+        $('.pop .cont').eq(n).show()
+        $('.pop .cont').scrollTop(0)
+    })
+
+    $('.pop .bg').click(function () {
+        $('.pop').hide()
+    })
+</script>
+<script>
+
+</script>
+</html>
