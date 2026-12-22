@@ -7,10 +7,14 @@
     <title>PORTFOLIO</title>
     <link rel="stylesheet" href="com.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="script.js">
+    <!-- 링크 보낼 때 썸네일 -->
+    <meta property="og:image" content="이미지주소">
 
 </head>
 
 <body class="portfolio-page">
+    <div class="custom-cursor" aria-hidden="true"></div>
     <div class="fixed-btn-group">
         <a href="#home" class="top-btn">TOP</a>
         <a href="graphic.html" target="_blank" class="design-btn">DESIGN</a>
@@ -23,6 +27,7 @@
         <a href="#project3" aria-label="일루와 프로젝트"></a>
         <a href="#project4" aria-label="담차 프로젝트"></a>
     </nav>
+
     <main id="portfolio">
         <!-- 메인 화면 시작 -->
         <div class="section section1" id="home" tabindex="-1">
@@ -270,7 +275,7 @@
                         <div class="btn-group">
                             <a href="https://www.figma.com/proto/t5c3C5fuESm8MmAywUxGul/1117-%EC%B5%9C%EC%8B%9C%EC%9C%A4?node-id=51-73&t=nOqEzv5sGsIhqk8w-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
                                 target="_blank" class="btn">피그마</a>
-                            <a href="https://evoke-card-48976323.figma.site/" target="_blank" class="btn" >퍼블리싱</a>
+                            <a href="https://fromsyxo.github.io/medicube/" target="_blank" class="btn" >퍼블리싱</a>
                         </div>
                     </div>
                 </div>
@@ -327,7 +332,7 @@
                         <div class="logo">
                             <img src="img/illuwa-logo-bl.png" alt="">
                         </div>
-                        <p>디자인 | 퍼블리싱</p>
+                        <p>기획 | 디자인 | 퍼블리싱</p>
                     </div>
                     <h4><b>일루와</b></h4>
                     <p>제작기간 : 2026-11- ~ 2026.11</p>
@@ -352,7 +357,7 @@
                         <div class="logo">
                             <img src="img/damcha-logo-black.png" alt="">
                         </div>
-                        <p>리뉴얼 디자인 | 퍼블리싱</p>
+                        <p>기획 | 디자인 | 퍼블리싱</p>
                     </div>
                     <h4><b>담차</b></h4>
                     <p>제작기간 : 2026.10.10 ~ 2026.10.12</p>
@@ -367,12 +372,13 @@
                         <p>TOOLS</p>
                         <p>FIGMA · HTML5 · CSS · PHOTOSHOP · ILLUSTRATOR </p>
                         <div class="btn-group">
-                            <a href="web-sy-1209.netlify.app" class="btn" target="_blank">퍼블리싱</a>
+                            <a href="https://fromsyxo.github.io/dam-cha/" class="btn" target="_blank">퍼블리싱</a>
                         </div>
                     </div>
                 </div>
                 <div class="sc3-left">
-                    <div class="img-box"><img src="img/damcha-mockup.png" alt="">
+                    <div class="img-box">
+                        <a href="https://fromsyxo.github.io/dam-cha/" target="_blank"><img src="img/damcha-mockup.png" alt=""></a>
                     <div class="go-btn">
                         <h3>바로가기</h3>
                         <i class="fa-solid fa-circle-chevron-right"></i>
@@ -428,8 +434,24 @@
         </div>
         <ul class="header-right">
             <li><a href="#about">ABOUT ME</a></li>
-            <li><a href="#project1">PROJECT</a></li>
-            <li><a href="graphic.html" target="_blank">DESIGN</a></li>
+            <li class="web-project">
+                <a href="#project1">WEB PROJECT</a>
+                <ul class="web-project-li">
+                    <li><a href="#project1">메디큐브</a></li>
+                    <li><a href="#project2">비키니밴더</a></li>
+                    <li><a href="#project3">일루와</a></li>
+                    <li><a href="#project4">담차</a></li>
+                </ul>
+            </li>
+            <li class="design"><a href="graphic.html" target="_blank">DESIGN</a>
+                <ul class="design-li">
+                    <li><a href="graphic.html#sns" target="_blank">SNS 썸네일</a></li>
+                    <li><a href="graphic.html#card" target="_blank">카드뉴스</a></li>
+                    <li><a href="graphic.html#detail" target="_blank">상세페이지</a></li>
+                    <li><a href="graphic.html#print" target="_blank">인쇄디자인</a></li>
+                    <li><a href="graphic.html#banner" target="_blank">띠배너</a></li>
+                </ul>
+            </li>
             <li>CONTACT</li>
         </ul>
     </header>
