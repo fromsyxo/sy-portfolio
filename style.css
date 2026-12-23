@@ -121,7 +121,7 @@
 
 .section2 .sc2-left{
     position: sticky;
-    top: 90px;
+    top: 150px;
     overflow-wrap: anywhere;
     container-type: inline-size;
 }
@@ -279,7 +279,7 @@
 
 .section3 .sc3-left:hover .go-btn{
     opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(-50% - 20px));
 }
 
 #project2 .container,
@@ -388,6 +388,26 @@
 
 
 /* 메인 페이지의 섹션 스크롤 레이아웃 */
+.custom-cursor{
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    background-color: #333;
+    border-radius: 50%;
+    margin-left: -5px;
+    margin-top: -5px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.custom-cursor.is-visible{
+    opacity: 1;
+}
+
 #portfolio > .section{
     box-sizing: border-box;
     min-height: 100svh;
@@ -507,6 +527,12 @@
     #project2 .sc3-left,
     #project4 .sc3-left{
         grid-row: 1;
+    }
+}
+
+@media (hover: none), (pointer: coarse){
+    .custom-cursor{
+        display: none;
     }
 }
 

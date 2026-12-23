@@ -1,10 +1,11 @@
 const sections = [...document.querySelectorAll('#portfolio > .section')];
 const sectionLinks = [...document.querySelectorAll('.section-nav a')];
 const header = document.querySelector('header');
+const customCursor = document.querySelector('.custom-cursor');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const wheelLayout = window.matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
 const tolerance = 2;
-const gestureGap = 150;
+const gestureGap = 500;
 
 const sectionTop = (section) => section.getBoundingClientRect().top + window.scrollY;
 const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -34,6 +35,19 @@ window.addEventListener('scroll', updateNavigation, { passive: true });
 window.addEventListener('resize', updateNavigation);
 updateNavigation();
 
+if (customCursor) {
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        customCursor.style.left = `${event.clientX}px`;
+        customCursor.style.top = `${event.clientY}px`;
+        customCursor.classList.add('is-visible');
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+        customCursor.classList.remove('is-visible');
+    });
+}
+
 function setupMotion() {
     const { gsap, ScrollToPlugin } = window;
     if (!gsap || !ScrollToPlugin) return;
@@ -45,6 +59,10 @@ function setupMotion() {
 
     function scrollTo(y) {
         scrollTween?.kill();
+        if (reduceMotion.matches) {
+            window.scrollTo({ top: Math.min(maxScroll(), y), behavior: 'instant' });
+            return;
+        }
         scrollTween = gsap.to(window, {
             scrollTo: { y: Math.min(maxScroll(), y), autoKill: true },
             duration: 0.8,
@@ -53,7 +71,7 @@ function setupMotion() {
     }
 
     window.addEventListener('wheel', (event) => {
-        if (!wheelLayout.matches || reduceMotion.matches || !event.cancelable ||
+        if (!wheelLayout.matches || !event.cancelable ||
             event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey ||
             !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
 
@@ -73,7 +91,8 @@ function setupMotion() {
         const current = sections[index];
         const top = sectionTop(current);
         const end = readEnd(current);
-        const hasReadingSpace = end - top > tolerance;
+        // Keep the About section's long, sticky profile content natively scrollable.
+        const hasReadingSpace = current.id === 'about' && end - top > tolerance;
         const last = index === sections.length - 1;
 
         if (last && direction > 0) return;
